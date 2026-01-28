@@ -1,0 +1,54 @@
+# Git ignore file for Terraform
+# Ignore Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Ignore Terraform backup files
+*.tfstate.backup
+
+# Ignore crash log files
+crash.log
+crash.*.log
+
+# Ignore override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ignore CLI configuration files
+.terraformrc
+terraform.rc
+
+# Ignore Terraform directory
+.terraform/
+.terraform.lock.hcl
+
+# Ignore variable files with sensitive data
+terraform.tfvars
+*.auto.tfvars
+
+# Ignore plan files
+*.tfplan
+
+# Ignore local environment files
+.env
+.env.local
+*.local
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore log files
+*.log
+
+# Keep example files
+!terraform.tfvars.example

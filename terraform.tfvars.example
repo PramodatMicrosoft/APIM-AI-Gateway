@@ -1,0 +1,69 @@
+# Azure AI Gateway with Microsoft Foundry - Terraform Configuration Example
+# Copy this file to terraform.tfvars and update with your values
+
+# Resource Group Configuration
+resource_group_name = "rg-ai-gateway-prod"
+location            = "eastus"
+openai_location     = "eastus"  # Must be a region that supports Azure OpenAI
+
+# Tags for all resources
+tags = {
+  Environment = "Production"
+  Project     = "AI-Gateway"
+  ManagedBy   = "Terraform"
+  Owner       = "your-team@company.com"
+  CostCenter  = "AI-Infrastructure"
+}
+
+# Microsoft Foundry Configuration
+ai_foundry_hub_name     = "ai-foundry-hub-prod"
+ai_foundry_project_name = "ai-foundry-project-prod"
+public_network_access   = "Enabled"  # Options: "Enabled" or "Disabled"
+
+# Storage and Supporting Services (must be globally unique)
+storage_account_name = "staifoundryprod"        # 3-24 chars, lowercase alphanumeric only
+key_vault_name       = "kv-ai-foundry-prod"     # 3-24 chars, alphanumeric and hyphens
+app_insights_name    = "appi-ai-foundry-prod"
+log_analytics_name   = "log-ai-foundry-prod"
+
+# Azure OpenAI Configuration (must be globally unique)
+openai_account_name = "openai-ai-gateway-prod"
+
+# GPT-4o Model Deployment
+gpt4o_deployment_name = "gpt-4o"
+gpt4o_model_name      = "gpt-4o"
+gpt4o_model_version   = "2024-11-20"
+gpt4o_capacity        = 30  # TPM in thousands (30K tokens per minute)
+
+# GPT-4o-mini Model Deployment
+gpt4o_mini_deployment_name = "gpt-4o-mini"
+gpt4o_mini_model_name      = "gpt-4o-mini"
+gpt4o_mini_model_version   = "2024-07-18"
+gpt4o_mini_capacity        = 50  # TPM in thousands (50K tokens per minute)
+
+# Text Embedding Model Deployment
+embedding_deployment_name = "text-embedding-3-small"
+embedding_model_name      = "text-embedding-3-small"
+embedding_model_version   = "1"
+embedding_capacity        = 100  # TPM in thousands (100K tokens per minute)
+
+# API Management Configuration (must be globally unique)
+apim_name            = "apim-ai-gateway-prod"
+apim_publisher_name  = "Your Organization Name"
+apim_publisher_email = "admin@yourdomain.com"  # Must be a valid email
+apim_sku             = "Developer_1"  # Options: Consumption, Developer_1, Basic_1/2, Standard_1/2, Premium_1/2/4/8
+
+# API Gateway Rate Limiting Configuration
+rate_limit_calls      = 100    # Number of calls per renewal period
+rate_limit_period     = 60     # Renewal period in seconds
+token_limit_per_minute = 10000 # Maximum tokens per minute for Azure OpenAI
+
+# Notes:
+# 1. Ensure all resource names are globally unique (especially storage account, Key Vault, OpenAI, APIM)
+# 2. Storage account names must be 3-24 characters, lowercase letters and numbers only
+# 3. Choose an appropriate APIM SKU based on your needs:
+#    - Developer_1: For development/testing (no SLA)
+#    - Basic/Standard: For production with moderate load
+#    - Premium: For enterprise with advanced features (multi-region, VNet)
+# 4. Adjust model capacities based on your expected usage and Azure OpenAI quotas
+# 5. Update rate limits according to your application requirements
